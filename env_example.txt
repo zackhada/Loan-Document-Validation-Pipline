@@ -1,0 +1,17 @@
+# AI Service API Keys
+OPENAI_API_KEY=your_openai_api_key_here
+GEMINI_API_KEY=your_google_gemini_api_key_here
+
+# Processing Configuration
+MAX_LOAN_FOLDERS=10
+PROCESSING_MODE=dual_file
+
+# Optional: Advanced Configuration
+DUAL_AI_MODE=true
+EXTRACTION_TIMEOUT=60
+COMPARISON_TOLERANCE=1.50
+RETRY_ATTEMPTS=3
+
+# File Paths (optional - can be provided via command line)
+LOAN_FOLDERS_PATH=C:\path\to\loan\folders
+LST_COMPARISON_FILE=C:\path\to\lst_data.xlsx

@@ -1,0 +1,170 @@
+{
+  "properties": {
+    "Filename": {
+      "description": "Name of file, to be filled programmatically.",
+      "type": "string"
+    },
+    "Document_Type": {
+      "description": "Type of loan document: 'loan_agreement', 'promissory_note', 'cad', or 'unclassified'.",
+      "type": "string",
+      "enum": ["loan_agreement", "promissory_note", "cad", "unclassified"]
+    },
+    "Loan_Folder_Name": {
+      "description": "Name of the loan folder containing this document, to be filled programmatically.",
+      "type": "string"
+    },
+    "Folder_Guarantee_Structure": {
+      "description": "Guarantee structure determined from folder analysis, to be filled programmatically.",
+      "type": "string"
+    },
+    "Loan_Amount": {
+      "description": "The principal loan amount in dollars (numeric value only, no currency symbols).",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Origination_Points": {
+      "description": "Loan fee amount or percentage due at closing/execution. Look for fees due 'on the date hereof', 'upon execution', or 'at closing'. Extract numeric value only.",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Payoff_Points": {
+      "description": "Loan fee amount or percentage due at maturity/payoff. Look for fees due 'on the Maturity Date', 'at maturity', or 'upon payoff'. Extract numeric value only.",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Interest_Rate_Type": {
+      "description": "Type of interest rate structure.",
+      "type": "string",
+      "enum": ["fixed", "floating"]
+    },
+    "Interest_Rate": {
+      "description": "The interest rate percentage (numeric value only). For fixed rate loans, this is the fixed rate. For floating rate loans, this is the floor rate.",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Margin": {
+      "description": "The margin percentage added to the base rate for floating rate loans (numeric value only).",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "SOFR_Value": {
+      "description": "The SOFR (Secured Overnight Financing Rate) value used in rate calculations (numeric value only).",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Number_of_Extension_Options": {
+      "description": "Number of extension options available to the borrower (numeric value only).",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Extension_Term_Months": {
+      "description": "Length of each extension period in months (numeric value only).",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Points_per_Extension": {
+      "description": "Fee amount or percentage charged for each extension (numeric value only).",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Interest_Reserve": {
+      "description": "Amount set aside for interest payments (numeric value only).",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Maturity_Date": {
+      "description": "The maturity date of the loan in YYYY-MM-DD format.",
+      "type": "string",
+      "format": "date"
+    },
+    "Origination_Date": {
+      "description": "The origination date of the loan in YYYY-MM-DD format.",
+      "type": "string",
+      "format": "date"
+    },
+    "Borrower_Name": {
+      "description": "Name of the borrower entity or individual.",
+      "type": "string"
+    },
+    "Lender_Name": {
+      "description": "Name of the lender entity.",
+      "type": "string"
+    },
+    "Property_Address": {
+      "description": "Address of the property securing the loan.",
+      "type": "string"
+    },
+    "Guarantee_Structure": {
+      "description": "Information about guarantors and guarantee type from the document content.",
+      "type": "string"
+    },
+    "Conditions_and_Covenants": {
+      "description": "Special conditions or covenants mentioned in the document.",
+      "type": "string"
+    },
+    "Other_Fees": {
+      "description": "Any additional fees mentioned in the document beyond origination and payoff points.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Fee_Type": {
+            "description": "Type or description of the fee.",
+            "type": "string"
+          },
+          "Fee_Amount": {
+            "description": "Amount of the fee (numeric value only).",
+            "type": "number"
+          },
+          "Fee_Timing": {
+            "description": "When the fee is due (e.g., 'at closing', 'monthly', 'upon default').",
+            "type": "string"
+          }
+        },
+        "required": ["Fee_Type"]
+      }
+    },
+    "Payment_Schedule": {
+      "description": "Payment frequency and structure.",
+      "type": "string"
+    },
+    "Default_Rate": {
+      "description": "Interest rate applied in case of default (numeric value only).",
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "enum": ["Not Found"]}
+      ]
+    },
+    "Release_Pricing": {
+      "description": "Release pricing information indicating percentage of par required to release collateral from lender's lien. Format as 'Yes - X%' if found, 'No' if no liens mentioned, or 'Not Found' if not applicable.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "Filename",
+    "Document_Type",
+    "Loan_Folder_Name",
+    "Folder_Guarantee_Structure",
+    "Other_Fees"
+  ]
+}
